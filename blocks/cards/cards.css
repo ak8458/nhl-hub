@@ -166,30 +166,6 @@ main:has(.cards.overview-cards) > .section:has(.cards.overview-cards) > .default
   line-height: 1.7;
 }
 
-main:has(.cards.overview-cards) > .section:has(.cards.overview-cards) > .default-content-wrapper > p:has(+ h3) {
-  width: calc(100% - 50px);
-  max-width: 850px;
-  margin: 0 0 8px 25px;
-  font-size: 10px;
-  line-height: normal;
-}
-
-main:has(.cards.overview-cards) > .section:has(.cards.overview-cards) > .default-content-wrapper > h3 {
-  width: calc(100% - 50px);
-  max-width: 850px;
-  margin: 0 0 8px 25px;
-  font-size: 21px;
-  line-height: normal;
-}
-
-main:has(.cards.overview-cards) > .section:has(.cards.overview-cards) > .default-content-wrapper > h3 + p {
-  width: calc(100% - 50px);
-  max-width: 850px;
-  margin: 0 0 71px 25px;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
 main .cards.overview-cards .cards-card-body {
   padding: 20.5px 22px;
 }

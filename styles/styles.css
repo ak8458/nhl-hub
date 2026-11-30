@@ -489,6 +489,8 @@ main .info-card h3 {
 }
 
 main .columns.home-ribbon > div {
+  display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
@@ -513,11 +515,16 @@ main .columns.home-ribbon > div > div:first-child {
   flex: 1;
   flex-wrap: wrap;
   gap: 6px;
+  min-width: 0;
 }
 
 main .columns.home-ribbon > div > div:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   width: auto;
   flex: 0 0 auto;
+  gap: 8px;
 }
 
 main .columns.home-ribbon p {
@@ -536,7 +543,9 @@ main .columns.home-ribbon :where(div:last-child > p) {
 
 main .columns.home-ribbon a:any-link {
   display: inline-flex;
+  min-height: 36px;
   align-items: center;
+  justify-content: center;
   border: 0;
   border-radius: 999px;
   padding: 9px 16px;
@@ -546,6 +555,30 @@ main .columns.home-ribbon a:any-link {
   font-weight: 800;
   line-height: normal;
   text-decoration: none;
+}
+
+main .columns.home-ribbon :where(p:first-child:not(:only-child)) a:any-link {
+  border: 1px solid #c9d7e5;
+  padding: 8px 15px;
+  background: #fff;
+  color: #0968cf;
+}
+
+main .columns.home-ribbon a:hover,
+main .columns.home-ribbon a:focus-visible {
+  background: #0059a8;
+  color: #fff;
+}
+
+main .columns.home-ribbon :where(p:first-child:not(:only-child)) a:hover,
+main .columns.home-ribbon :where(p:first-child:not(:only-child)) a:focus-visible {
+  background: #edf6ff;
+  color: #0059a8;
+}
+
+main .columns.home-ribbon a:focus-visible {
+  outline: 3px solid rgb(9 104 207 / 35%);
+  outline-offset: 2px;
 }
 
 main .cards > ul {
@@ -633,21 +666,34 @@ main .cards .cards-card-body p.button-wrapper {
   main > .section:where(.section:has(.columns.home-ribbon)) {
     padding: 0;
   }
-
-  main .columns.home-ribbon > div {
-    flex-direction: row;
-  }
 }
 
-@media (width < 480px) {
+@media (width < 600px) {
   main .columns.home-ribbon > div {
     flex-direction: column;
     align-items: stretch;
+    gap: 12px;
+    padding: 14px 18px;
     border-radius: 16px;
   }
 
   main .columns.home-ribbon > div > div {
     width: 100%;
+  }
+
+  main .columns.home-ribbon > div > div:last-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main .columns.home-ribbon > div > div:last-child > p:only-child {
+    grid-column: 1 / -1;
+  }
+
+  main .columns.home-ribbon > div > div:last-child a:any-link {
+    width: 100%;
+    padding-inline: 10px;
+    font-size: 14px;
   }
 }
 
@@ -707,7 +753,8 @@ main .cards.home-cards .cards-card-body p:last-child {
   line-height: normal;
 }
 
-main .cards.home-cards .cards-card-body > p:first-child {
+main .cards.home-cards .cards-card-body > p.home-card-icon-wrapper {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -720,6 +767,23 @@ main .cards.home-cards .cards-card-body > p:first-child {
   font-weight: 900;
 }
 
+main .cards.home-cards .home-card-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+main .cards.home-cards .home-card-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 main .cards.home-cards .cards-card-body p:last-child a {
   color: #006bd6;
   font-size: 16px;
@@ -730,23 +794,17 @@ main .cards.home-cards .cards-card-body p:last-child a {
 
 @media (width < 1200px) {
   main .cards.home-cards > ul {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (width < 900px) {
-  main .cards.home-cards > ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (width < 700px) {
+@media (width < 760px) {
   main .cards.home-cards > ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (width < 480px) {
+@media (width < 520px) {
   main .cards.home-cards > ul {
     grid-template-columns: 1fr;
   }
@@ -836,6 +894,27 @@ main:has(.hero.home-hero) > .section:where(.hero-container:has(.hero.home-hero)
   font-weight: 800;
   line-height: normal;
   text-decoration: none;
+}
+
+@media (width < 700px) {
+  main:has(.hero.home-hero) > .section:where(.hero-container:has(.hero.home-hero)
+    + .section.columns-container
+    + .section) {
+    padding: 36px 0 24px;
+  }
+
+  main:has(.hero.home-hero) > .section:where(.hero-container:has(.hero.home-hero)
+    + .section.columns-container
+    + .section) > div.default-content-wrapper {
+    min-height: 0;
+    padding: 36px calc(7% + 24px);
+  }
+
+  main:has(.hero.home-hero) > .section:where(.hero-container:has(.hero.home-hero)
+    + .section.columns-container
+    + .section) > div.default-content-wrapper > h2 {
+    font-size: clamp(30px, 9vw, 38px);
+  }
 }
 
 main > .section:has(#adobe-experience-league) {
