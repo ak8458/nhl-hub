@@ -1,0 +1,32 @@
+{
+  "servers": {
+    "da-prod-mcp": {
+      "type": "http",
+      "url": "https://mcp.adobeaemcloud.com/adobe/mcp/da"
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "helix-mcp-server": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "https://github.com/cloudadoption/helix-mcp"
+      ],
+      "env": {
+        "HELIX_ADMIN_API_TOKEN": "${env:HELIX_ADMIN_API_TOKEN}",
+        "RUM_DOMAIN_KEY": "${env:RUM_DOMAIN_KEY}"
+      }
+    },
+    "browsermcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@browsermcp/mcp@latest"
+      ]
+    }
+  }
+}
