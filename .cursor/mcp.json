@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "da-prod-mcp": {
+      "url": "https://mcp.adobeaemcloud.com/adobe/mcp/da"
+    },
+    "context7": {
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "helix-mcp-server": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "https://github.com/cloudadoption/helix-mcp"
+      ]
+    },
+    "browsermcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@browsermcp/mcp@latest"
+      ]
+    }
+  }
+}

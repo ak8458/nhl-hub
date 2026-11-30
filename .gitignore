@@ -11,5 +11,10 @@ helix-importer-ui
 # Ensure these files are tracked
 !CLAUDE.md
 !AGENTS.md
+!GEMINI.md
+
+# AI agent skill caches
+.agents/skills/**/.cache/
+
 # Playwright CLI output (may contain credentials)
 .playwright-cli/

@@ -25,7 +25,7 @@ Before using the aem-boilerplate, we recommend you to go through the documentati
 ## Installation
 
 ```sh
-npm i
+npm ci
 ```
 
 ## Linting
@@ -33,6 +33,76 @@ npm i
 ```sh
 npm run lint
 ```
+
+## AI coding-agent setup
+
+The repository includes the current Adobe Edge Delivery Services skill catalog,
+the guide-listed `docs-search` and `block-inventory` compatibility skills, and
+the Playwright CLI skill under `.agents/skills`. List them with:
+
+```sh
+./.agents/discover-skills
+```
+
+Agent-specific context is provided by `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and
+`.github/copilot-instructions.md`. For AEM questions, use
+`https://www.aem.live/llms.txt` and search only `www.aem.live` so agents do not
+confuse Edge Delivery Services with the AEM Sites Java/JCR stack.
+
+Install or verify the command-line tools named by the
+[AEM AI coding agents guide](https://www.aem.live/developer/ai-coding-agents):
+
+```sh
+brew install ripgrep jq gh ast-grep httpie fzf fd bat
+npm ci
+npm run ai:check
+```
+
+`curl` is provided by macOS, and Playwright CLI is locked as a development
+dependency so `npx playwright-cli` works without a global install.
+
+### MCP capabilities
+
+The following MCP servers are configured for shared MCP clients, VS Code,
+Cursor, and Codex:
+
+| Server | Capability |
+| --- | --- |
+| `context7` | Current library/API documentation indexed for agents |
+| `helix-mcp-server` | AEM docs, block references, page status, audit, and RUM tools |
+| `da-prod-mcp` | Experience Workspace/DA source, version, copy, move, and media tools |
+| `browsermcp` | Browser control and screenshots in an agent-controlled Chrome tab |
+
+MCP server credentials are deliberately not committed. For Helix admin and
+RUM tools, export these values before launching the client:
+
+```sh
+export HELIX_ADMIN_API_TOKEN='...'
+export RUM_DOMAIN_KEY='...'
+```
+
+Experience Workspace authenticates with Adobe IMS when the MCP client first
+connects. Browser MCP additionally requires the
+[Chrome extension](https://chromewebstore.google.com/detail/bjfgambnhccakkhmkepdoekmckoijdlc)
+and a one-time **Allow** approval in its popup. Disable MCP servers you do not
+currently need to reduce agent context usage.
+
+### AI code reviews
+
+- GitHub Copilot reviews require no repository workflow; request Copilot from a
+  pull request and enable automatic reviews in the repository ruleset if
+  desired. The checked-in Copilot and `AGENTS.md` instructions guide its review.
+- Claude workflows are present for `@claude` requests and automatic pull
+  request reviews. A repository administrator must install the
+  [Claude GitHub App](https://github.com/apps/claude) and configure either
+  `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` as an Actions secret.
+- Codex review is enabled by the checked-in `AGENTS.md` review rules after the
+  repository is connected in
+  [Codex code review settings](https://chatgpt.com/settings/code-review).
+  Mention `@codex review` or `@codex security review` in a pull request.
+- The hosted
+  [AEM Experience Modernization Agent](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/modernization/overview)
+  is an account-level service rather than a repository dependency.
 
 The side-navigation browser tests use Node's test runner, Playwright, and an installed Google Chrome. Start the local server, then run without adding project dependencies:
 
