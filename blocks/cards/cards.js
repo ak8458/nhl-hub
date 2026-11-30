@@ -1,5 +1,35 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 
+const HOME_CARD_ICONS = new Map([
+  ['CAPABILITIES', '◫'],
+  ['JOURNEYS', '▥'],
+  ['GET STARTED', '✣'],
+  ['DATA FOUNDATION', '▤'],
+  ['ENABLEMENT', '◎'],
+]);
+
+function decorateHomeCardIcons(block) {
+  if (!block.classList.contains('home-cards')) return;
+
+  block.querySelectorAll('.cards-card-body > p:first-child').forEach((label) => {
+    const labelText = label.textContent.trim();
+    const glyph = HOME_CARD_ICONS.get(labelText.toUpperCase());
+    if (!glyph) return;
+
+    const icon = document.createElement('span');
+    icon.className = 'home-card-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = glyph;
+
+    const accessibleLabel = document.createElement('span');
+    accessibleLabel.className = 'home-card-label';
+    accessibleLabel.textContent = labelText;
+
+    label.classList.add('home-card-icon-wrapper');
+    label.replaceChildren(icon, accessibleLabel);
+  });
+}
+
 export default function decorate(block) {
   /* change to ul, li */
   const ul = document.createElement('ul');
@@ -14,4 +44,5 @@ export default function decorate(block) {
   });
   ul.querySelectorAll('picture > img').forEach((img) => img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }])));
   block.replaceChildren(ul);
+  decorateHomeCardIcons(block);
 }
