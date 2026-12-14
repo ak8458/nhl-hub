@@ -188,13 +188,27 @@ test('metadata off/missing preserves inline related navigation; an empty guide h
   }
 });
 
-test('the original page and a non-opted-in NHL page retain their navigation', async () => {
+test('the guide preserves its H2 order and a non-opted-in NHL page remains unsided', async () => {
   const page = await openPage('/capabilities/creating-audiences');
   try {
-    assert.equal(await page.locator('.side-navigation').count(), 0);
-    assert.equal(await page.locator('.anchor-nav .section-anchor-nav a').count(), 7);
-    await page.locator('.anchor-nav a[href="#evaluation"]').click();
-    assert.equal(new URL(page.url()).hash, '#evaluation');
+    const nav = page.locator('.side-navigation nav');
+    assert.equal(await page.locator('.side-navigation').count(), 1);
+    assert.deepEqual(
+      await nav.locator(':scope > ul:first-of-type > li > a').allTextContents(),
+      [
+        'Overview',
+        'Segmentation and Evaluation',
+        'How to Segment and Activate',
+        'Email List Upload Process',
+        'League Data & Fan Intelligence',
+        'Club Local Data',
+        'Best Practices',
+        'Glossary',
+        'Support',
+      ],
+    );
+    await nav.getByRole('link', { name: 'Segmentation and Evaluation', exact: true }).click();
+    assert.equal(new URL(page.url()).hash, '#segmentation-and-evaluation');
     await page.goto(`${baseURL}/capabilities`);
     await page.locator('main .cards[data-block-status="loaded"]').first().waitFor();
     assert.equal(await page.locator('.has-side-navigation, .side-navigation').count(), 0);
