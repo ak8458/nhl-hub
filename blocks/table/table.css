@@ -1,0 +1,97 @@
+.table {
+  width: 100%;
+  max-width: 100%;
+  margin: 24px 0;
+  border: 1px solid #dce4ee;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgb(6 27 53 / 6%);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table:focus-visible {
+  outline: 3px solid rgb(8 117 209 / 40%);
+  outline-offset: 3px;
+}
+
+.table > table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--text-color);
+  font-size: var(--body-font-size-s);
+  line-height: 1.5;
+}
+
+.table thead {
+  background: #061b35;
+  color: #fff;
+}
+
+.table th,
+.table td {
+  min-width: 11rem;
+  padding: 14px 18px;
+  overflow-wrap: anywhere;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.table th + th {
+  border-left: 1px solid rgb(255 255 255 / 18%);
+}
+
+.table tbody tr:nth-child(even) {
+  background: var(--light-color);
+}
+
+.table tbody td + td {
+  border-left: 1px solid #e5ebf2;
+}
+
+.table tbody tr + tr td {
+  border-top: 1px solid #dce4ee;
+}
+
+.table th p,
+.table td p {
+  margin: 0;
+  color: inherit;
+}
+
+.table td p + p {
+  margin-top: 0.25em;
+}
+
+.table td code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.table.no-header tbody tr:first-child {
+  border-top: 0;
+}
+
+@media (width >= 900px) {
+  .table > table {
+    font-size: var(--body-font-size-m);
+  }
+}
+
+@media (width < 600px) {
+  .table > table {
+    min-width: 42rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 12px 14px;
+  }
+}
