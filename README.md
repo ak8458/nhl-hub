@@ -21,6 +21,7 @@ Before using the aem-boilerplate, we recommend you to go through the documentati
 - The sidebar highlights the current section and reveals its subsections. It is sticky on desktop (900px and above) and appears expanded above the article on smaller screens. Keyboard focus also reveals a section's subsection links.
 - Optionally author an Anchor Nav (related) block with links to related pages. On opted-in pages those links appear below the generated section links; no authored hash list is needed. Use `side-navigation: off` or remove the metadata to restore the normal page layout; the related links render inline. Ordinary Anchor Nav blocks retain their existing hash-only behavior.
 - Author a Journey Library as one repeating block row per journey with four cells: metadata (`ID`, level, source, readiness), summary (heading plus labeled journey fields), details (overview, audience, activation), and examples (example audiences plus optional related journeys). `Value` and `Complexity` are optional; missing values are filterable as `Not rated`. Use exact related journey titles so dialog-to-dialog navigation can resolve them.
+- Author an Audience Designer as one `Audience Designer` block with a fully qualified link to its configuration sheet. The sheet's `settings` tab controls UI/copy labels, the `objectives` tab supplies recommendation metadata and comma-separated default signal IDs, and the `signals` tab defines category groups and selectable qualifications. IDs must remain stable; extra columns and optional qualification, activation, KPI, or audience-size values are accepted. Keep the block in `/fragments/audience-designer` and reference the fragment from pages that need the application. The draft integration is `/drafts/akshay/audience-designer`.
 
 ## Installation
 
@@ -114,6 +115,12 @@ Run the Journey Library interaction tests against the same local server:
 
 ```sh
 npx --yes --package=playwright -c 'NODE_PATH="$(dirname "$(dirname "$(command -v playwright)")")" node --test test/journey-library.test.cjs'
+```
+
+Run the Audience Designer interaction tests against the local authored fixture:
+
+```sh
+npx --yes --package=playwright -c 'NODE_PATH="$(dirname "$(dirname "$(command -v playwright)")")" node --test test/audience-designer.test.cjs'
 ```
 
 Set `TEST_BASE_URL` to run the same checks against a branch preview containing the draft guide.
