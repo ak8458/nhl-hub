@@ -80,6 +80,7 @@ function getSheetRows(payload, tab) {
   if (Array.isArray(payload)) return payload;
   if (!payload || typeof payload !== 'object') return [];
   if (Array.isArray(payload[tab])) return payload[tab];
+  if (Array.isArray(payload[tab]?.data)) return payload[tab].data;
   return Array.isArray(payload.data) ? payload.data : [];
 }
 

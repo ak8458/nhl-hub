@@ -16,6 +16,7 @@ function normalizeRow(row) {
 
 function rowsFromPayload(payload, tab) {
   if (Array.isArray(payload[tab])) return payload[tab];
+  if (Array.isArray(payload[tab]?.data)) return payload[tab].data;
   return payload.data || [];
 }
 

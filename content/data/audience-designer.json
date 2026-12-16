@@ -1,377 +1,422 @@
 {
-  "settings": [
-    {
-      "key": "clubLabel",
-      "value": "Club"
-    },
-    {
-      "key": "clubName",
-      "value": "NHL CLUB"
-    },
-    {
-      "key": "audienceLabel",
-      "value": "Audience"
-    },
-    {
-      "key": "objectiveLabel",
-      "value": "Business objective"
-    },
-    {
-      "key": "loadExampleLabel",
-      "value": "Load example"
-    },
-    {
-      "key": "resetLabel",
-      "value": "Reset demo"
-    },
-    {
-      "key": "combineLabel",
-      "value": "Combine selected signals"
-    },
-    {
-      "key": "previewEyebrow",
-      "value": "Audience brief"
-    },
-    {
-      "key": "activationLabel",
-      "value": "Recommended activation"
-    },
-    {
-      "key": "kpiLabel",
-      "value": "Primary KPI"
-    },
-    {
-      "key": "audienceSizeLabel",
-      "value": "Audience size"
-    },
-    {
-      "key": "copyButtonLabel",
-      "value": "Copy Audience Brief"
-    },
-    {
-      "key": "copiedButtonLabel",
-      "value": "Copied"
-    },
-    {
-      "key": "copyHeader",
-      "value": "NHL Engagement Hub | Audience Brief"
-    },
-    {
-      "key": "qualificationLabel",
-      "value": "Audience qualification"
-    },
-    {
-      "key": "emptyPreview",
-      "value": "Select audience signals to build the preview."
-    },
-    {
-      "key": "loadingLabel",
-      "value": "Loading audience designer..."
-    },
-    {
-      "key": "errorLabel",
-      "value": "Audience Designer could not be loaded. Try again."
-    },
-    {
-      "key": "retryLabel",
-      "value": "Try again"
-    },
-    {
-      "key": "copySuccess",
-      "value": "Audience brief copied to the clipboard."
-    },
-    {
-      "key": "copyFailure",
-      "value": "Audience brief could not be copied. Select the preview text and copy it manually."
-    },
-    {
-      "key": "disclaimer",
-      "value": "Illustrative only. Validate available fields, consent, eligibility and exclusions in AEP."
-    },
-    {
-      "key": "autoLoadExample",
-      "value": "true"
-    },
-    {
-      "key": "defaultOperator",
-      "value": "AND"
-    }
+  ":names": [
+    "settings",
+    "objectives",
+    "signals"
   ],
-  "objectives": [
-    {
-      "id": "single-game-ticket-sales",
-      "label": "Single-game ticket sales",
-      "audienceTitle": "First-time ticket buyer prospects",
-      "activation": "Promote an upcoming home game",
-      "kpi": "Incremental ticket revenue",
-      "audienceSize": "Requires AEP qualification",
-      "defaultSignals": "club-affinity,in-market-fan,no-recorded-ticket-purchase,gamezone-participated-30-days,hockey"
-    }
-  ],
-  "signals": [
-    {
-      "id": "club-affinity",
-      "categoryId": "existing-fan-attributes",
-      "categoryLabel": "Existing fan attributes",
-      "categoryBadge": "FT",
-      "categoryOrder": "1",
-      "label": "Club affinity",
-      "qualificationLabel": "Club affinity",
-      "order": "1",
-      "enabled": "true"
-    },
-    {
-      "id": "in-market-fan",
-      "categoryId": "existing-fan-attributes",
-      "categoryLabel": "Existing fan attributes",
-      "categoryBadge": "FT",
-      "categoryOrder": "1",
-      "label": "In-market fan",
-      "qualificationLabel": "In-market fan",
-      "order": "2",
-      "enabled": "true"
-    },
-    {
-      "id": "known-registered-fan",
-      "categoryId": "existing-fan-attributes",
-      "categoryLabel": "Existing fan attributes",
-      "categoryBadge": "FT",
-      "categoryOrder": "1",
-      "label": "Known / registered fan",
-      "qualificationLabel": "Known / registered fan",
-      "order": "3",
-      "enabled": "true"
-    },
-    {
-      "id": "previous-single-game-ticket-buyer",
-      "categoryId": "existing-fan-attributes",
-      "categoryLabel": "Existing fan attributes",
-      "categoryBadge": "FT",
-      "categoryOrder": "1",
-      "label": "Previous single-game ticket buyer",
-      "qualificationLabel": "Previous single-game ticket buyer",
-      "order": "4",
-      "enabled": "true"
-    },
-    {
-      "id": "season-ticket-member",
-      "categoryId": "existing-fan-attributes",
-      "categoryLabel": "Existing fan attributes",
-      "categoryBadge": "FT",
-      "categoryOrder": "1",
-      "label": "Season ticket member",
-      "qualificationLabel": "Season ticket member",
-      "order": "5",
-      "enabled": "true"
-    },
-    {
-      "id": "lapsed-ticket-buyer",
-      "categoryId": "existing-fan-attributes",
-      "categoryLabel": "Existing fan attributes",
-      "categoryBadge": "FT",
-      "categoryOrder": "1",
-      "label": "Lapsed ticket buyer",
-      "qualificationLabel": "Lapsed ticket buyer",
-      "order": "6",
-      "enabled": "true"
-    },
-    {
-      "id": "no-recorded-ticket-purchase",
-      "categoryId": "existing-fan-attributes",
-      "categoryLabel": "Existing fan attributes",
-      "categoryBadge": "FT",
-      "categoryOrder": "1",
-      "label": "No recorded ticket purchase",
-      "qualificationLabel": "No recorded ticket purchase",
-      "order": "7",
-      "enabled": "true"
-    },
-    {
-      "id": "gamezone-participated-30-days",
-      "categoryId": "gamezone-behavior",
-      "categoryLabel": "GameZone behavior",
-      "categoryBadge": "GZ",
-      "categoryOrder": "2",
-      "label": "Participated in last 30 days",
-      "qualificationLabel": "Participated in last 30 days",
-      "order": "1",
-      "enabled": "true"
-    },
-    {
-      "id": "gamezone-repeat-participant",
-      "categoryId": "gamezone-behavior",
-      "categoryLabel": "GameZone behavior",
-      "categoryBadge": "GZ",
-      "categoryOrder": "2",
-      "label": "Repeat participant",
-      "qualificationLabel": "Repeat participant",
-      "order": "2",
-      "enabled": "true"
-    },
-    {
-      "id": "gamezone-lapsed-participant",
-      "categoryId": "gamezone-behavior",
-      "categoryLabel": "GameZone behavior",
-      "categoryBadge": "GZ",
-      "categoryOrder": "2",
-      "label": "Lapsed participant",
-      "qualificationLabel": "Lapsed participant",
-      "order": "3",
-      "enabled": "true"
-    },
-    {
-      "id": "formstack-ticket-interest",
-      "categoryId": "formstack-engagement",
-      "categoryLabel": "Formstack engagement",
-      "categoryBadge": "FS",
-      "categoryOrder": "3",
-      "label": "Ticket interest form submitted",
-      "qualificationLabel": "Ticket interest form submitted",
-      "order": "1",
-      "enabled": "true"
-    },
-    {
-      "id": "formstack-season-ticket-interest",
-      "categoryId": "formstack-engagement",
-      "categoryLabel": "Formstack engagement",
-      "categoryBadge": "FS",
-      "categoryOrder": "3",
-      "label": "Season ticket interest form submitted",
-      "qualificationLabel": "Season ticket interest form submitted",
-      "order": "2",
-      "enabled": "true"
-    },
-    {
-      "id": "formstack-premium-group-interest",
-      "categoryId": "formstack-engagement",
-      "categoryLabel": "Formstack engagement",
-      "categoryBadge": "FS",
-      "categoryOrder": "3",
-      "label": "Premium or group interest form submitted",
-      "qualificationLabel": "Premium or group interest form submitted",
-      "order": "3",
-      "enabled": "true"
-    },
-    {
-      "id": "formstack-sweepstakes",
-      "categoryId": "formstack-engagement",
-      "categoryLabel": "Formstack engagement",
-      "categoryBadge": "FS",
-      "categoryOrder": "3",
-      "label": "Sweepstakes form submitted",
-      "qualificationLabel": "Sweepstakes form submitted",
-      "order": "4",
-      "enabled": "true"
-    },
-    {
-      "id": "formstack-partner-promotion",
-      "categoryId": "formstack-engagement",
-      "categoryLabel": "Formstack engagement",
-      "categoryBadge": "FS",
-      "categoryOrder": "3",
-      "label": "Partner promotion form submitted",
-      "qualificationLabel": "Partner promotion form submitted",
-      "order": "5",
-      "enabled": "true"
-    },
-    {
-      "id": "hockey",
-      "categoryId": "liveramp-consumer-interests",
-      "categoryLabel": "LiveRamp consumer interests",
-      "categoryBadge": "LR",
-      "categoryOrder": "4",
-      "label": "Hockey",
-      "qualificationLabel": "Hockey",
-      "order": "1",
-      "enabled": "true"
-    },
-    {
-      "id": "sports",
-      "categoryId": "liveramp-consumer-interests",
-      "categoryLabel": "LiveRamp consumer interests",
-      "categoryBadge": "LR",
-      "categoryOrder": "4",
-      "label": "Sports",
-      "qualificationLabel": "Sports",
-      "order": "2",
-      "enabled": "true"
-    },
-    {
-      "id": "tv-sports",
-      "categoryId": "liveramp-consumer-interests",
-      "categoryLabel": "LiveRamp consumer interests",
-      "categoryBadge": "LR",
-      "categoryOrder": "4",
-      "label": "TV sports",
-      "qualificationLabel": "TV sports",
-      "order": "3",
-      "enabled": "true"
-    },
-    {
-      "id": "sweepstakes-contests",
-      "categoryId": "liveramp-consumer-interests",
-      "categoryLabel": "LiveRamp consumer interests",
-      "categoryBadge": "LR",
-      "categoryOrder": "4",
-      "label": "Sweepstakes and contests",
-      "qualificationLabel": "Sweepstakes and contests",
-      "order": "4",
-      "enabled": "true"
-    },
-    {
-      "id": "sports-memorabilia",
-      "categoryId": "liveramp-consumer-interests",
-      "categoryLabel": "LiveRamp consumer interests",
-      "categoryBadge": "LR",
-      "categoryOrder": "4",
-      "label": "Sports memorabilia",
-      "qualificationLabel": "Sports memorabilia",
-      "order": "5",
-      "enabled": "true"
-    },
-    {
-      "id": "sports-news",
-      "categoryId": "liveramp-consumer-interests",
-      "categoryLabel": "LiveRamp consumer interests",
-      "categoryBadge": "LR",
-      "categoryOrder": "4",
-      "label": "Sports news",
-      "qualificationLabel": "Sports news",
-      "order": "6",
-      "enabled": "true"
-    },
-    {
-      "id": "active-lifestyle",
-      "categoryId": "liveramp-consumer-interests",
-      "categoryLabel": "LiveRamp consumer interests",
-      "categoryBadge": "LR",
-      "categoryOrder": "4",
-      "label": "Active lifestyle",
-      "qualificationLabel": "Active lifestyle",
-      "order": "7",
-      "enabled": "true"
-    },
-    {
-      "id": "home-decor",
-      "categoryId": "liveramp-consumer-interests",
-      "categoryLabel": "LiveRamp consumer interests",
-      "categoryBadge": "LR",
-      "categoryOrder": "4",
-      "label": "Home décor",
-      "qualificationLabel": "Home décor",
-      "order": "8",
-      "enabled": "true"
-    },
-    {
-      "id": "home-improvement",
-      "categoryId": "liveramp-consumer-interests",
-      "categoryLabel": "LiveRamp consumer interests",
-      "categoryBadge": "LR",
-      "categoryOrder": "4",
-      "label": "Home improvement",
-      "qualificationLabel": "Home improvement",
-      "order": "9",
-      "enabled": "true"
-    }
-  ]
+  ":type": "multi-sheet",
+  "settings": {
+    "total": 24,
+    "offset": 0,
+    "limit": 24,
+    "columns": [
+      "key",
+      "value"
+    ],
+    "data": [
+      {
+        "key": "clubLabel",
+        "value": "Club"
+      },
+      {
+        "key": "clubName",
+        "value": "NHL CLUB"
+      },
+      {
+        "key": "audienceLabel",
+        "value": "Audience"
+      },
+      {
+        "key": "objectiveLabel",
+        "value": "Business objective"
+      },
+      {
+        "key": "loadExampleLabel",
+        "value": "Load example"
+      },
+      {
+        "key": "resetLabel",
+        "value": "Reset demo"
+      },
+      {
+        "key": "combineLabel",
+        "value": "Combine selected signals"
+      },
+      {
+        "key": "previewEyebrow",
+        "value": "Audience brief"
+      },
+      {
+        "key": "activationLabel",
+        "value": "Recommended activation"
+      },
+      {
+        "key": "kpiLabel",
+        "value": "Primary KPI"
+      },
+      {
+        "key": "audienceSizeLabel",
+        "value": "Audience size"
+      },
+      {
+        "key": "copyButtonLabel",
+        "value": "Copy Audience Brief"
+      },
+      {
+        "key": "copiedButtonLabel",
+        "value": "Copied"
+      },
+      {
+        "key": "copyHeader",
+        "value": "NHL Engagement Hub | Audience Brief"
+      },
+      {
+        "key": "qualificationLabel",
+        "value": "Audience qualification"
+      },
+      {
+        "key": "emptyPreview",
+        "value": "Select audience signals to build the preview."
+      },
+      {
+        "key": "loadingLabel",
+        "value": "Loading audience designer..."
+      },
+      {
+        "key": "errorLabel",
+        "value": "Audience Designer could not be loaded. Try again."
+      },
+      {
+        "key": "retryLabel",
+        "value": "Try again"
+      },
+      {
+        "key": "copySuccess",
+        "value": "Audience brief copied to the clipboard."
+      },
+      {
+        "key": "copyFailure",
+        "value": "Audience brief could not be copied. Select the preview text and copy it manually."
+      },
+      {
+        "key": "disclaimer",
+        "value": "Illustrative only. Validate available fields, consent, eligibility and exclusions in AEP."
+      },
+      {
+        "key": "autoLoadExample",
+        "value": "true"
+      },
+      {
+        "key": "defaultOperator",
+        "value": "AND"
+      }
+    ]
+  },
+  "objectives": {
+    "total": 1,
+    "offset": 0,
+    "limit": 1,
+    "columns": [
+      "id",
+      "label",
+      "audienceTitle",
+      "activation",
+      "kpi",
+      "audienceSize",
+      "defaultSignals"
+    ],
+    "data": [
+      {
+        "id": "single-game-ticket-sales",
+        "label": "Single-game ticket sales",
+        "audienceTitle": "First-time ticket buyer prospects",
+        "activation": "Promote an upcoming home game",
+        "kpi": "Incremental ticket revenue",
+        "audienceSize": "Requires AEP qualification",
+        "defaultSignals": "club-affinity,in-market-fan,no-recorded-ticket-purchase,gamezone-participated-30-days,hockey"
+      }
+    ]
+  },
+  "signals": {
+    "total": 24,
+    "offset": 0,
+    "limit": 24,
+    "columns": [
+      "id",
+      "categoryId",
+      "categoryLabel",
+      "categoryBadge",
+      "categoryOrder",
+      "label",
+      "qualificationLabel",
+      "order",
+      "enabled"
+    ],
+    "data": [
+      {
+        "id": "club-affinity",
+        "categoryId": "existing-fan-attributes",
+        "categoryLabel": "Existing fan attributes",
+        "categoryBadge": "FT",
+        "categoryOrder": "1",
+        "label": "Club affinity",
+        "qualificationLabel": "Club affinity",
+        "order": "1",
+        "enabled": "true"
+      },
+      {
+        "id": "in-market-fan",
+        "categoryId": "existing-fan-attributes",
+        "categoryLabel": "Existing fan attributes",
+        "categoryBadge": "FT",
+        "categoryOrder": "1",
+        "label": "In-market fan",
+        "qualificationLabel": "In-market fan",
+        "order": "2",
+        "enabled": "true"
+      },
+      {
+        "id": "known-registered-fan",
+        "categoryId": "existing-fan-attributes",
+        "categoryLabel": "Existing fan attributes",
+        "categoryBadge": "FT",
+        "categoryOrder": "1",
+        "label": "Known / registered fan",
+        "qualificationLabel": "Known / registered fan",
+        "order": "3",
+        "enabled": "true"
+      },
+      {
+        "id": "previous-single-game-ticket-buyer",
+        "categoryId": "existing-fan-attributes",
+        "categoryLabel": "Existing fan attributes",
+        "categoryBadge": "FT",
+        "categoryOrder": "1",
+        "label": "Previous single-game ticket buyer",
+        "qualificationLabel": "Previous single-game ticket buyer",
+        "order": "4",
+        "enabled": "true"
+      },
+      {
+        "id": "season-ticket-member",
+        "categoryId": "existing-fan-attributes",
+        "categoryLabel": "Existing fan attributes",
+        "categoryBadge": "FT",
+        "categoryOrder": "1",
+        "label": "Season ticket member",
+        "qualificationLabel": "Season ticket member",
+        "order": "5",
+        "enabled": "true"
+      },
+      {
+        "id": "lapsed-ticket-buyer",
+        "categoryId": "existing-fan-attributes",
+        "categoryLabel": "Existing fan attributes",
+        "categoryBadge": "FT",
+        "categoryOrder": "1",
+        "label": "Lapsed ticket buyer",
+        "qualificationLabel": "Lapsed ticket buyer",
+        "order": "6",
+        "enabled": "true"
+      },
+      {
+        "id": "no-recorded-ticket-purchase",
+        "categoryId": "existing-fan-attributes",
+        "categoryLabel": "Existing fan attributes",
+        "categoryBadge": "FT",
+        "categoryOrder": "1",
+        "label": "No recorded ticket purchase",
+        "qualificationLabel": "No recorded ticket purchase",
+        "order": "7",
+        "enabled": "true"
+      },
+      {
+        "id": "gamezone-participated-30-days",
+        "categoryId": "gamezone-behavior",
+        "categoryLabel": "GameZone behavior",
+        "categoryBadge": "GZ",
+        "categoryOrder": "2",
+        "label": "Participated in last 30 days",
+        "qualificationLabel": "Participated in last 30 days",
+        "order": "1",
+        "enabled": "true"
+      },
+      {
+        "id": "gamezone-repeat-participant",
+        "categoryId": "gamezone-behavior",
+        "categoryLabel": "GameZone behavior",
+        "categoryBadge": "GZ",
+        "categoryOrder": "2",
+        "label": "Repeat participant",
+        "qualificationLabel": "Repeat participant",
+        "order": "2",
+        "enabled": "true"
+      },
+      {
+        "id": "gamezone-lapsed-participant",
+        "categoryId": "gamezone-behavior",
+        "categoryLabel": "GameZone behavior",
+        "categoryBadge": "GZ",
+        "categoryOrder": "2",
+        "label": "Lapsed participant",
+        "qualificationLabel": "Lapsed participant",
+        "order": "3",
+        "enabled": "true"
+      },
+      {
+        "id": "formstack-ticket-interest",
+        "categoryId": "formstack-engagement",
+        "categoryLabel": "Formstack engagement",
+        "categoryBadge": "FS",
+        "categoryOrder": "3",
+        "label": "Ticket interest form submitted",
+        "qualificationLabel": "Ticket interest form submitted",
+        "order": "1",
+        "enabled": "true"
+      },
+      {
+        "id": "formstack-season-ticket-interest",
+        "categoryId": "formstack-engagement",
+        "categoryLabel": "Formstack engagement",
+        "categoryBadge": "FS",
+        "categoryOrder": "3",
+        "label": "Season ticket interest form submitted",
+        "qualificationLabel": "Season ticket interest form submitted",
+        "order": "2",
+        "enabled": "true"
+      },
+      {
+        "id": "formstack-premium-group-interest",
+        "categoryId": "formstack-engagement",
+        "categoryLabel": "Formstack engagement",
+        "categoryBadge": "FS",
+        "categoryOrder": "3",
+        "label": "Premium or group interest form submitted",
+        "qualificationLabel": "Premium or group interest form submitted",
+        "order": "3",
+        "enabled": "true"
+      },
+      {
+        "id": "formstack-sweepstakes",
+        "categoryId": "formstack-engagement",
+        "categoryLabel": "Formstack engagement",
+        "categoryBadge": "FS",
+        "categoryOrder": "3",
+        "label": "Sweepstakes form submitted",
+        "qualificationLabel": "Sweepstakes form submitted",
+        "order": "4",
+        "enabled": "true"
+      },
+      {
+        "id": "formstack-partner-promotion",
+        "categoryId": "formstack-engagement",
+        "categoryLabel": "Formstack engagement",
+        "categoryBadge": "FS",
+        "categoryOrder": "3",
+        "label": "Partner promotion form submitted",
+        "qualificationLabel": "Partner promotion form submitted",
+        "order": "5",
+        "enabled": "true"
+      },
+      {
+        "id": "hockey",
+        "categoryId": "liveramp-consumer-interests",
+        "categoryLabel": "LiveRamp consumer interests",
+        "categoryBadge": "LR",
+        "categoryOrder": "4",
+        "label": "Hockey",
+        "qualificationLabel": "Hockey",
+        "order": "1",
+        "enabled": "true"
+      },
+      {
+        "id": "sports",
+        "categoryId": "liveramp-consumer-interests",
+        "categoryLabel": "LiveRamp consumer interests",
+        "categoryBadge": "LR",
+        "categoryOrder": "4",
+        "label": "Sports",
+        "qualificationLabel": "Sports",
+        "order": "2",
+        "enabled": "true"
+      },
+      {
+        "id": "tv-sports",
+        "categoryId": "liveramp-consumer-interests",
+        "categoryLabel": "LiveRamp consumer interests",
+        "categoryBadge": "LR",
+        "categoryOrder": "4",
+        "label": "TV sports",
+        "qualificationLabel": "TV sports",
+        "order": "3",
+        "enabled": "true"
+      },
+      {
+        "id": "sweepstakes-contests",
+        "categoryId": "liveramp-consumer-interests",
+        "categoryLabel": "LiveRamp consumer interests",
+        "categoryBadge": "LR",
+        "categoryOrder": "4",
+        "label": "Sweepstakes and contests",
+        "qualificationLabel": "Sweepstakes and contests",
+        "order": "4",
+        "enabled": "true"
+      },
+      {
+        "id": "sports-memorabilia",
+        "categoryId": "liveramp-consumer-interests",
+        "categoryLabel": "LiveRamp consumer interests",
+        "categoryBadge": "LR",
+        "categoryOrder": "4",
+        "label": "Sports memorabilia",
+        "qualificationLabel": "Sports memorabilia",
+        "order": "5",
+        "enabled": "true"
+      },
+      {
+        "id": "sports-news",
+        "categoryId": "liveramp-consumer-interests",
+        "categoryLabel": "LiveRamp consumer interests",
+        "categoryBadge": "LR",
+        "categoryOrder": "4",
+        "label": "Sports news",
+        "qualificationLabel": "Sports news",
+        "order": "6",
+        "enabled": "true"
+      },
+      {
+        "id": "active-lifestyle",
+        "categoryId": "liveramp-consumer-interests",
+        "categoryLabel": "LiveRamp consumer interests",
+        "categoryBadge": "LR",
+        "categoryOrder": "4",
+        "label": "Active lifestyle",
+        "qualificationLabel": "Active lifestyle",
+        "order": "7",
+        "enabled": "true"
+      },
+      {
+        "id": "home-decor",
+        "categoryId": "liveramp-consumer-interests",
+        "categoryLabel": "LiveRamp consumer interests",
+        "categoryBadge": "LR",
+        "categoryOrder": "4",
+        "label": "Home décor",
+        "qualificationLabel": "Home décor",
+        "order": "8",
+        "enabled": "true"
+      },
+      {
+        "id": "home-improvement",
+        "categoryId": "liveramp-consumer-interests",
+        "categoryLabel": "LiveRamp consumer interests",
+        "categoryBadge": "LR",
+        "categoryOrder": "4",
+        "label": "Home improvement",
+        "qualificationLabel": "Home improvement",
+        "order": "9",
+        "enabled": "true"
+      }
+    ]
+  }
 }
