@@ -260,7 +260,7 @@ function getAuthoredSource(block) {
   return source;
 }
 
-function getSheetUrl(source) {
+function getConfigurationUrl(source) {
   const link = source.querySelector('a[href]');
   const rawUrl = link ? link.href : source.textContent.trim();
   if (!rawUrl) throw new Error('Audience Designer requires a configuration sheet link.');
@@ -272,11 +272,40 @@ function getSheetUrl(source) {
     throw new Error('The Audience Designer configuration link is invalid.', { cause: error });
   }
 
-  const path = parsed.pathname.replace(/\/+$/, '').replace(/\.json$/, '');
+  const path = parsed.pathname.replace(/\/+$/, '');
   if (!path || path === '/') {
     throw new Error('The Audience Designer configuration link must point to a sheet.');
   }
-  return new URL(`${path}.json`, window.location.origin);
+  return new URL(path, window.location.origin);
+}
+
+function tableRows(table) {
+  const rows = [...table.children]
+    .map((row) => [...row.children].map((cell) => cell.textContent.trim()))
+    .filter((row) => row.some(Boolean));
+  const [columns = [], ...dataRows] = rows;
+  return dataRows.map((values) => Object.fromEntries(
+    columns.map((column, index) => [column, values[index] || '']),
+  ));
+}
+
+async function fetchHtmlConfiguration(baseUrl, signal) {
+  const path = baseUrl.pathname.replace(/\.html$/, '');
+  const response = await fetch(
+    new URL(`${path}.plain.html`, window.location.origin),
+    { signal },
+  );
+  if (!response.ok) {
+    throw new Error(`Unable to load the Audience Designer table (${response.status}).`);
+  }
+
+  const html = await response.text();
+  const documentFragment = new DOMParser().parseFromString(html, 'text/html');
+  return SHEET_TABS.map((tab) => {
+    const table = documentFragment.querySelector(`.table.${tab}`);
+    if (!table) throw new Error(`The Audience Designer ${tab} table is missing.`);
+    return tableRows(table);
+  });
 }
 
 function nextInstanceId(block) {
@@ -702,10 +731,12 @@ function prepareRuntime(block) {
 async function loadConfiguration(block, source, runtime) {
   if (!block.isConnected || runtime.controller.signal.aborted) return;
   try {
-    const baseUrl = getSheetUrl(source);
-    const tabRows = await Promise.all(
-      SHEET_TABS.map((tab) => fetchSheet(baseUrl, tab, runtime.controller.signal)),
-    );
+    const baseUrl = getConfigurationUrl(source);
+    const tabRows = baseUrl.pathname.endsWith('.json')
+      ? await Promise.all(
+        SHEET_TABS.map((tab) => fetchSheet(baseUrl, tab, runtime.controller.signal)),
+      )
+      : await fetchHtmlConfiguration(baseUrl, runtime.controller.signal);
     if (!block.isConnected || runtime.controller.signal.aborted) return;
     const config = parseConfiguration(tabRows);
     buildInteractiveInterface(block, source, config, runtime);
