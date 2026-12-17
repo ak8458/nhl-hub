@@ -161,6 +161,45 @@ test('loads the configured example, updates the operator, and copies exact brief
   }
 });
 
+test('lists every business objective and applies an objective-specific example', async () => {
+  const expectedLabels = [
+    'Single-Game Ticket Sales',
+    'Season Ticket Acquisition',
+    'Partial Plan Sales',
+    'Premium and Group Sales',
+    'Season Ticket Renewal',
+    'Lapsed Ticket Buyer Reactivation',
+    'Merchandise Revenue',
+    'Sponsor Activation',
+    'Fan Acquisition',
+  ];
+  const { context, page, errors } = await openDesigner();
+  try {
+    const objective = page.getByRole('combobox', { name: 'Business objective' });
+    assert.deepEqual(await objective.locator('option').allTextContents(), expectedLabels);
+
+    await objective.selectOption({ label: 'Season Ticket Acquisition' });
+    assert.equal(
+      await page.getByRole('heading', {
+        name: 'Prospective season ticket members',
+        exact: true,
+      }).count(),
+      1,
+    );
+    await page.getByRole('button', { name: 'Load example' }).click();
+    assert.equal(
+      await page.getByRole('checkbox', {
+        name: 'Season ticket interest form submitted',
+        exact: true,
+      }).isChecked(),
+      true,
+    );
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
 test('reset, example load, keyboard selection, and re-decoration preserve one block instance', async () => {
   const configuration = await readConfiguration();
   const { context, page, errors } = await openDesigner(draftPath);

@@ -113,9 +113,9 @@
     ]
   },
   "objectives": {
-    "total": 1,
+    "total": 9,
     "offset": 0,
-    "limit": 1,
+    "limit": 9,
     "columns": [
       "id",
       "label",
@@ -128,10 +128,82 @@
     "data": [
       {
         "id": "single-game-ticket-sales",
-        "label": "Single-game ticket sales",
+        "label": "Single-Game Ticket Sales",
         "audienceTitle": "First-time ticket buyer prospects",
         "activation": "Promote an upcoming home game",
         "kpi": "Incremental ticket revenue",
+        "audienceSize": "Requires AEP qualification",
+        "defaultSignals": "club-affinity,in-market-fan,no-recorded-ticket-purchase,gamezone-participated-30-days,hockey"
+      },
+      {
+        "id": "season-ticket-acquisition",
+        "label": "Season Ticket Acquisition",
+        "audienceTitle": "Prospective season ticket members",
+        "activation": "Promote full-season ticket packages",
+        "kpi": "New season ticket revenue",
+        "audienceSize": "Requires AEP qualification",
+        "defaultSignals": "club-affinity,in-market-fan,known-registered-fan,formstack-season-ticket-interest,hockey"
+      },
+      {
+        "id": "partial-plan-sales",
+        "label": "Partial Plan Sales",
+        "audienceTitle": "Partial-plan buyer prospects",
+        "activation": "Promote flexible partial ticket plans",
+        "kpi": "Partial plan conversion rate",
+        "audienceSize": "Requires AEP qualification",
+        "defaultSignals": "in-market-fan,known-registered-fan,previous-single-game-ticket-buyer,formstack-ticket-interest,hockey"
+      },
+      {
+        "id": "premium-and-group-sales",
+        "label": "Premium and Group Sales",
+        "audienceTitle": "Premium and group experience prospects",
+        "activation": "Promote premium seating and group experiences",
+        "kpi": "Premium and group ticket revenue",
+        "audienceSize": "Requires AEP qualification",
+        "defaultSignals": "club-affinity,known-registered-fan,formstack-premium-group-interest,sports-memorabilia"
+      },
+      {
+        "id": "season-ticket-renewal",
+        "label": "Season Ticket Renewal",
+        "audienceTitle": "Season ticket members approaching renewal",
+        "activation": "Deliver a personalized renewal journey",
+        "kpi": "Season ticket renewal rate",
+        "audienceSize": "Requires AEP qualification",
+        "defaultSignals": "club-affinity,season-ticket-member,known-registered-fan,gamezone-repeat-participant,hockey"
+      },
+      {
+        "id": "lapsed-ticket-buyer-reactivation",
+        "label": "Lapsed Ticket Buyer Reactivation",
+        "audienceTitle": "Lapsed ticket buyers with current intent",
+        "activation": "Promote a timely ticket-buyer win-back offer",
+        "kpi": "Reactivated ticket revenue",
+        "audienceSize": "Requires AEP qualification",
+        "defaultSignals": "in-market-fan,lapsed-ticket-buyer,known-registered-fan,gamezone-lapsed-participant,hockey"
+      },
+      {
+        "id": "merchandise-revenue",
+        "label": "Merchandise Revenue",
+        "audienceTitle": "Merchandise purchase prospects",
+        "activation": "Promote relevant NHL merchandise",
+        "kpi": "Incremental merchandise revenue",
+        "audienceSize": "Requires AEP qualification",
+        "defaultSignals": "club-affinity,sports-memorabilia,home-decor,active-lifestyle,hockey"
+      },
+      {
+        "id": "sponsor-activation",
+        "label": "Sponsor Activation",
+        "audienceTitle": "Sponsor-responsive fan prospects",
+        "activation": "Promote a relevant sponsor experience",
+        "kpi": "Sponsor campaign engagement",
+        "audienceSize": "Requires AEP qualification",
+        "defaultSignals": "known-registered-fan,formstack-partner-promotion,sweepstakes-contests,sports,tv-sports"
+      },
+      {
+        "id": "fan-acquisition",
+        "label": "Fan Acquisition",
+        "audienceTitle": "Prospective known NHL fans",
+        "activation": "Drive fan registration and preference capture",
+        "kpi": "New known fans",
         "audienceSize": "Requires AEP qualification",
         "defaultSignals": "club-affinity,in-market-fan,no-recorded-ticket-purchase,gamezone-participated-30-days,hockey"
       }
